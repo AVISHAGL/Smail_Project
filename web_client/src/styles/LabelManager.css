@@ -1,0 +1,254 @@
+/* src/styles/LabelManager.css */
+
+/* --- Overall Label Manager Container (now a section within Sidebar) --- */
+.label-manager {
+    /* Removed box-like styling to blend into sidebar */
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    border: none;
+
+    display: flex;
+    flex-direction: column;
+    /* Gap between header and list, etc. within LabelManager */
+    gap: 16px;
+}
+
+/* --- Labels Header --- */
+.label-manager-header {
+    display: flex;
+    justify-content: space-between; /* Pushes 'Labels' to left, '+' to right */
+    align-items: center;
+    /* Add horizontal padding to align with sidebar content */
+    padding: 0 16px;
+    margin-bottom: 8px; /* Space below the header before the list */
+}
+
+.label-manager-header h3 { /* Using h3 as in JSX */
+    font-size: 16px; /* Smaller font size for sub-sections */
+    font-weight: 500;
+    color: var(--text-primary) ;
+    margin: 0; /* Remove default margin */
+    display: flex; /* For possible icon next to 'Labels' */
+    align-items: center;
+    gap: 8px; /* Space between icon and text */
+}
+
+/* --- Add Label Button --- */
+.add-label-button {
+    background: var(--button-background); /* Use a variable for consistency */
+    border: none;
+    border-radius: 50%; /* Makes it circular */
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.add-label-button:hover {
+    background-color: var(--hover-background); /* Darker on hover */
+}
+
+.button-icon {
+    width: 20px;
+    height: 20px;
+    display: block; /* Ensures the SVG fills the button space correctly */
+}
+
+/* --- Label List --- */
+.label-list {
+    list-style: none; /* Remove default list bullets */
+    padding: 0 8px; /* Horizontal padding for the list items themselves */
+    margin: 0;
+}
+
+.label-list li {
+    display: flex;
+    align-items: center;
+    padding: 8px 8px; /* Adjust padding for better alignment within the sidebar */
+    /* cursor: pointer; */ /* Cursor on individual clickable elements, not the whole li */
+    border-radius: 8px;
+    margin-bottom: 4px;
+    transition: background-color 0.2s ease;
+    gap: 8px; /* Space between icon, label name, and dots */
+    position: relative; /* For positioning the action menu */
+}
+
+.label-list li:hover {
+    background-color: var(--hover-background); /* Highlight on hover */
+}
+
+/* NEW: Styles for the clickable label name button */
+.label-name-clickable {
+    background: none; /* Remove default button background */
+    border: none; /* Remove default button border */
+    color: var(--text-primary); /* Inherit or set primary text color */
+    font-size: 14px; /* Ensure consistent font size */
+    font-weight: 400; /* Ensure consistent font weight */
+    text-align: left; /* Align text to the left */
+    cursor: pointer; /* Indicate it's clickable */
+    flex-grow: 1; /* Allow it to take up available space */
+    padding: 0; /* Remove default button padding */
+    white-space: nowrap; /* Prevent text wrapping */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Add ellipsis for overflow */
+}
+
+.label-name-clickable:hover {
+    text-decoration: underline; /* Add a subtle hover effect like a link */
+}
+
+/* --- Three Dots Button (Label Actions Toggle) --- */
+.three-dots-button {
+    background: none;
+    border: none;
+    width: 24px; /* Make clickable area reasonable */
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s ease;
+    padding: 0; /* Remove default padding */
+    flex-shrink: 0; /* Prevent it from shrinking */
+}
+
+.three-dots-button:hover {
+    background-color: var(--hover-background);
+}
+
+/* --- Label Action Menu --- */
+.label-action-menu {
+    position: absolute;
+    top: 50%; /* Align vertically with the button */
+    right: 20px; /* Position to the right of the button */
+    background-color: var(--background-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--shadow-small);
+    display: flex;
+    flex-direction: column;
+    z-index: 10; /* Ensure it's above other content */
+    min-width: 120px;
+}
+
+.label-action-menu button {
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 14px;
+    width: 100%;
+}
+
+.label-action-menu button:hover {
+    background-color: var(--hover-background);
+}
+
+/* --- Label Modal Overlays --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6); /* Slightly darker overlay for dark mode */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    animation: fadeIn 0.3s forwards;
+}
+
+.modal-content {
+    background-color: var(--background-primary); /* Use theme variable */
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--shadow-color); /* Use theme variable */
+    width: 100%;
+    max-width: 450px;
+    transform: translateY(-20px);
+    animation: slideIn 0.3s ease-out forwards;
+    box-sizing: border-box;
+    color: var(--text-primary); /* Ensure text within modal is themed */
+    border: 1px solid var(--border-color); /* Add a border for separation in dark mode */
+}
+
+.modal-content h3 {
+    font-size: 20px;
+    color: var(--text-primary); /* Use theme variable */
+    margin-bottom: 15px; /* Increased margin for better spacing */
+    text-align: center;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color); /* Use theme variable */
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background-color: var(--background-secondary); /* Use theme variable for input background */
+    color: var(--text-primary); /* Use theme variable for input text */
+}
+
+.modal-content input:focus {
+    border-color: #1a73e8; /* You can keep this specific blue or define a --accent-color variable */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px; /* Increased margin for better spacing */
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    border: none; /* Ensure no default border */
+}
+
+/* Style for the "Cancel" button (first child) */
+.modal-actions button:first-child {
+    background-color: var(--background-secondary); /* Neutral background */
+    color: var(--text-primary); /* Primary text color */
+}
+
+.modal-actions button:first-child:hover {
+    background-color: var(--hover-background); /* Hover effect */
+}
+
+/* Style for the "Create Label" / "Save" button (last child) */
+.modal-actions button:last-child {
+    background-color: var(--compose-button-background); /* Blueish for light, dark grey for dark */
+    color: var(--compose-button-text); /* Ensure text is visible on button */
+}
+
+.modal-actions button:last-child:hover {
+    background-color: var(--compose-button-hover); /* Darker blueish for light, lighter dark grey for dark */
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

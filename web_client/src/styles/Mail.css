@@ -1,0 +1,134 @@
+/*Mail.css*/
+.compose-popup {
+  position: fixed;
+  bottom: 0;
+  right: 60px;
+  width: 500px;
+  background-color:var(--background-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.25s ease-out;
+  font-family: 'Arial', sans-serif;
+  color: var(--text-primary);
+}
+.compose-popup.minimized {
+  height: 40px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.compose-popup.maximized {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: auto;
+  width: auto;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.compose-popup .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--header-background);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 8px 8px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.compose-popup .header h2 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.compose-popup .window-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.compose-popup .window-controls button {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--icon-color);
+  cursor: pointer;
+}
+
+.compose-popup .window-controls button:hover {
+  color: var(--icon-hover-color);
+}
+
+.compose-popup input,
+.compose-popup textarea {
+  font-size: 14px;
+  padding: 10px;
+  margin: 6px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--input-background);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.compose-popup textarea {
+  resize: vertical;
+  height: 120px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.compose-popup .actions {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px 12px;
+}
+
+.compose-popup .actions button {
+  background-color: #e2ba35;
+  color: white;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.compose-popup .actions button:hover {
+  background-color: #e7c659;
+}
+
+.compose-popup .status-message {
+  margin: 0 12px 8px;
+  font-size: 12px;
+}
+
+.status-message.error {
+  color: red;
+}
+
+.status-message.success {
+  color: green;
+}
+

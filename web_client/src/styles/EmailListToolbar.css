@@ -1,0 +1,89 @@
+.email-list-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--background-primary);
+  position: sticky;
+  top: 64px; /* Adjust based on your header height */
+  z-index: 100;
+  color: var(--text-primary);
+}
+
+.toolbar-checkbox {
+  width: 18px;
+  height: 18px;
+  margin-right: 16px;
+  accent-color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.toolbar-btn {
+  background: none;
+  border: none;
+  padding: 6px;
+  margin-right: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+}
+
+.toolbar-btn:last-of-type {
+  margin-right: 10px; /* Adjusted for the "More" button */
+}
+
+.toolbar-btn:hover {
+  background-color: var(--hover-background);
+}
+
+.inline-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+  filter: var(--icon-filter); /* Using theme variable for icon filter */
+}
+
+.toolbar-more {
+  position: relative;
+}
+
+.toolbar-menu {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  transform: translateX(0); 
+  background-color: var(--background-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 4px var(--shadow-color);
+  border-radius: 4px;
+  min-width: 180px;
+  z-index: 200;
+  padding: 4px 0;
+}
+
+.toolbar-menu button {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+.toolbar-menu button:hover {
+  background-color: var(--hover-background);
+}
+
+.toolbar-error {
+  color: red;
+  font-size: 12px;
+  margin-right: 12px;
+}
